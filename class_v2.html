@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Ownership Cost Calculator India (Free) | CLASS</title>
+<meta name="description" content="Calculate the real cost of owning a car in India. Estimate EMI, fuel, insurance, maintenance, depreciation, resale value and cost per kilometre for free.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CLASS India | What does your car really cost?">
+<meta property="og:description" content="Free Indian car ownership cost calculator. Estimate EMI, fuel, maintenance, depreciation and resale value.">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+<!-- Before launch, uncomment and set your real domain: <link rel="canonical" href="https://YOUR-DOMAIN/"> and <meta property="og:url" content="https://YOUR-DOMAIN/"> -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"CLASS India Car Ownership Cost Calculator",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+  "description":"A free calculator to estimate the total cost of owning a car in India."
+}
+</script>
+<style>
+:root{--bg:#fff;--ink:#23272b;--mute:#5d666e;--line:#e4e7ea;--accent:#2f7d5b;--weak:#e8f2ed;--field:#f6f7f8;--s1:#2f7d5b;--s2:#7fb69a;--s3:#b9c2c8;--s4:#6b747b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16191b;--ink:#e8eaec;--mute:#9aa3aa;--line:#2a3034;--accent:#5fbf93;--weak:#1d2b25;--field:#1d2124;--s1:#5fbf93;--s2:#3d8467;--s3:#6b747b;--s4:#9aa3aa}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16191b;--ink:#e8eaec;--mute:#9aa3aa;--line:#2a3034;--accent:#5fbf93;--weak:#1d2b25;--field:#1d2124;--s1:#5fbf93;--s2:#3d8467;--s3:#6b747b;--s4:#9aa3aa}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px}
+header h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.brand{font-weight:600;color:var(--accent);margin-bottom:14px;font-size:.95rem}
+.grid{display:grid;gap:36px;margin-top:28px;grid-template-columns:1fr}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.res{position:sticky;top:20px}}
+.res{order:-1}@media (min-width:900px){.res{order:0}}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 6px;padding:16px 0 8px}
+legend{font-weight:600;padding:0 10px 0 0;font-size:1.02rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+.f label{display:block;font-size:.86rem;color:var(--mute);margin-bottom:4px}
+.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.in:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.in input,.in select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 0;outline:0}
+.in select{padding:10px 0}
+.in span{color:var(--mute);font-size:.82rem;margin-left:8px;white-space:nowrap}
+.check{display:flex;gap:10px;align-items:center;margin:4px 0 14px;font-weight:500;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.hint{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+.hero{padding:20px 22px;background:var(--weak);border-radius:12px;border-left:4px solid var(--accent)}
+.hero small{display:block;color:var(--mute);font-size:.9rem}
+.hero strong{display:block;font-size:clamp(2.1rem,6vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:4px 0}
+.hero em{font-style:normal;font-size:.9rem;color:var(--mute)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:20px 0 10px;background:var(--line)}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--mute);margin:0 0 6px;padding:0;list-style:none}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+h2{font-size:1.02rem;margin:26px 0 6px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+dd.g{color:var(--accent)}
+.tw{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+.notes{font-size:.86rem;color:var(--mute);margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+.notes ul{padding-left:18px;margin:8px 0}.notes li{margin:5px 0}
+[hidden]{display:none!important}
+.site-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
+.nav-links a,.footer a{color:var(--mute);text-decoration:none}
+.nav-links a:hover,.footer a:hover{color:var(--accent);text-decoration:underline}
+.brand{font-size:1.05rem;letter-spacing:.04em}
+.wrap{max-width:1120px}
+.ad-slot{margin:26px 0;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:.75rem;min-height:74px}
+.content-section{margin-top:48px;padding-top:26px;border-top:1px solid var(--line);max-width:850px}
+.content-section h2{font-size:1.35rem;margin:0 0 12px}
+.content-section h3{font-size:1.02rem;margin:22px 0 6px}
+.content-section p,.content-section li{color:var(--mute)}
+.content-section a{color:var(--accent)}
+.faq details{border-bottom:1px solid var(--line);padding:13px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.action-btn{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:var(--field);color:var(--ink);font:inherit;cursor:pointer}
+.action-btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:.84rem}
+@media print{.site-nav,.ad-slot,.actions,.footer{display:none!important}.grid{display:block}.res{position:static!important}}
+@media(max-width:600px){.site-nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}.wrap{padding:20px 16px 36px}}
+.help{font-size:.78rem;color:var(--mute);margin-top:4px;min-height:1.2em}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I calculate the total cost of owning a car?","acceptedAnswer":{"@type":"Answer","text":"Estimate depreciation, loan interest, fuel, maintenance and insurance over the period you plan to own the car. Add these costs, then divide by the number of months to estimate the monthly ownership cost."}},
+    {"@type":"Question","name":"Can I calculate the cost of an electric car?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Electric and enter your real-world efficiency in kilometres per kWh and your electricity cost per kWh."}},
+    {"@type":"Question","name":"Is CLASS free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator is free and does not require an account. The website may display advertisements to support its running costs."}}
+  ]
+}
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">CLASS</div>
+<h1>What does your car really cost to own?</h1>
+<p>Go beyond the EMI. Estimate the real monthly and per-kilometre cost of owning a car in India, including fuel, upkeep, depreciation and resale value.</p>
+</header>
+
+<div class="grid" id="calculator">
+<form id="form" onsubmit="return false" autocomplete="off">
+<fieldset><legend>The car</legend><div class="row" id="g-car"></div></fieldset>
+<fieldset><legend>The loan</legend><div class="row" id="g-loan"></div><p class="hint" id="emiHint"></p></fieldset>
+<fieldset><legend>Running costs</legend>
+<div class="row">
+<div class="f" style="grid-column:1/-1"><label for="fuelType">Fuel type</label><div class="in"><select id="fuelType"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="cng">CNG</option><option value="ev">Electric</option></select></div></div>
+</div>
+<div class="row" id="g-run" style="margin-top:12px"></div>
+<p class="hint">Fuel prices change often. Enter the price you pay today.</p></fieldset>
+<fieldset><legend>Business purchase</legend>
+<label class="check"><input type="checkbox" id="biz"> I’m buying this car for my business</label>
+<div class="row" id="g-tax" hidden></div></fieldset>
+</form>
+
+<section class="res">
+<div class="hero" aria-live="polite" aria-atomic="true"><small id="hCap"></small><strong id="hVal"></strong><em id="hSub"></em></div>
+<div class="bar" id="bar"></div><ul class="leg" id="leg"></ul>
+<h2>Your numbers</h2><dl id="main"></dl>
+<div class="actions">
+  <button class="action-btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+  <button class="action-btn" type="button" onclick="resetCalculator()">Reset calculator</button>
+</div>
+<div id="taxBox" hidden>
+<h2>Tax you can save</h2><dl id="tax"></dl>
+<h2>Year by year</h2><div class="tw"><table id="yr"></table></div>
+</div>
+</section>
+</div>
+
+<!-- Ads: after AdSense approval, add ONE unit below the calculator results. Do not place ads above the calculator. -->
+
+
+<section class="content-section" id="how-it-works">
+  <h2>How much does it really cost to own a car in India?</h2>
+  <p>A car's purchase price or monthly EMI is only one part of its cost. Fuel, insurance, scheduled servicing, tyres, repairs and depreciation all affect what you spend over the years. CLASS brings these estimates together so you can compare the cost of owning a car with your budget.</p>
+  <h3>What is included in the calculation?</h3>
+  <ul>
+    <li><strong>Depreciation:</strong> the estimated reduction in the car's value over your ownership period.</li>
+    <li><strong>Loan interest:</strong> the financing cost, calculated from the loan amount, interest rate and tenure.</li>
+    <li><strong>Fuel or charging:</strong> estimated using your annual distance, efficiency and the price you enter.</li>
+    <li><strong>Maintenance and insurance:</strong> the annual amounts you provide for servicing, tyres and insurance.</li>
+    <li><strong>Resale value:</strong> an estimate based on the annual depreciation assumption you enter.</li>
+  </ul>
+  <h3>Why is EMI not the same as ownership cost?</h3>
+  <p>An EMI includes repayment of the amount borrowed as well as interest. The principal repays your loan and builds your ownership in the car; it is not treated as an expense in this calculator's total-cost estimate. Interest, depreciation and running expenses are included.</p>
+  <h3>How to get a more realistic estimate</h3>
+  <p>Use the on-road price rather than the ex-showroom price, enter the mileage you actually achieve, and use current local fuel or electricity prices. If you drive in heavy traffic, your real-world efficiency may be lower than the manufacturer's claimed figure. Include a realistic annual maintenance budget, especially for older or used cars.</p>
+  <p><strong>Important:</strong> Results are estimates based on the assumptions you enter. Actual resale prices, repair bills, fuel prices, loan charges and tax treatment can differ.</p>
+</section>
+
+<section class="content-section faq" id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>How do I calculate the total cost of owning a car?</summary><p>Estimate depreciation, loan interest, fuel, maintenance and insurance over the period you plan to own the car. Add these costs, then divide by the number of months to estimate the monthly ownership cost.</p></details>
+  <details><summary>Does this calculator include the full EMI?</summary><p>The monthly EMI is shown separately. The total ownership cost includes loan interest, not loan principal, because principal repayment is not an economic expense in the same way as interest or depreciation.</p></details>
+  <details><summary>Can I calculate the cost of an electric car?</summary><p>Yes. Select Electric and enter your real-world efficiency in kilometres per kWh and your electricity cost per kWh.</p></details>
+  <details><summary>How accurate is the resale value?</summary><p>Resale value is an estimate using the annual depreciation percentage you enter. Actual used-car prices depend on the model, age, kilometres driven, condition, service history, ownership history and local demand.</p></details>
+  <details><summary>Is the business tax estimate tax advice?</summary><p>No. It is an indicative estimate only and does not account for every taxpayer's circumstances or all current tax rules. Speak with a qualified chartered accountant before making a tax decision.</p></details>
+  <details><summary>Is CLASS free to use?</summary><p>Yes. The calculator is free and does not require an account. The website may display advertisements to support its running costs.</p></details>
+</section>
+
+<div class="content-section" id="about">
+  <h2>About CLASS</h2>
+  <p>CLASS is a free, independent car-cost estimation tool for people researching car ownership in India. Our aim is to make the ongoing costs of owning a vehicle easier to understand before and after a purchase.</p>
+</div>
+
+
+<section class="content-section" id="privacy">
+  <h2>Privacy</h2>
+  <p>The calculator works in your browser. The current version does not ask you to create an account or submit your calculator inputs to CLASS. Do not enter personal, financial-account or other sensitive information.</p>
+  <p>If advertising or analytics services are added, those third-party providers may use cookies or similar technologies under their own policies. This page must be reviewed and updated to identify the providers actually used before those services are enabled.</p>
+  <p>Because the calculator runs entirely in your browser and CLASS does not collect or store what you enter, there is no personal data held about you to access, correct or delete.</p>
+</section>
+
+<div class="notes" id="disclaimer">
+<strong>How this works and what it leaves out</strong>
+<ul>
+<li>True cost = value lost + loan interest + fuel + service and insurance. Loan principal isn’t a cost because you get the car’s value back at resale.</li>
+<li>Business tax: cars not used for hire usually get 15% written-down-value depreciation (30% if used for hire such as taxis). A car first used for under 180 days in a year gets half the rate that year. This calculator applies the full rate every year.</li>
+<li>Loan interest, fuel, service and insurance are treated as business expenses, scaled by your business-use share. Loan principal isn’t deductible. The EMI saving shown comes from the interest part only.</li>
+<li>It assumes the car is the only asset in its depreciation block, so the resale price is compared with its tax value. Presumptive taxation (Sections 44AD and 44ADA) doesn’t allow a separate depreciation claim.</li>
+<li>GST on cars generally can’t be claimed as input credit unless the car is used for hire or similar, so no credit is assumed.</li>
+<li>These are estimates, not tax advice. Check current rules and your own situation with a chartered accountant.</li>
+</ul>
+</div>
+<footer class="footer">
+  <span>© <span id="year"></span> CLASS India. Estimates, not guarantees.</span>
+  <span><a href="#about">About</a> · <a href="#privacy">Privacy</a> · <a href="#disclaimer">Disclaimer</a></span>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+document.getElementById('year').textContent = new Date().getFullYear();
+function resetCalculator(){
+  document.getElementById('form').reset();
+  for(const key in F){
+    for(const [id,label,unit,defaultValue] of F[key]){
+      const el=$(id); if(el) el.value=defaultValue;
+    }
+  }
+  $('fuelType').value='petrol';
+  $('u-mileage').textContent='km/l';
+  $('u-fuelPrice').textContent='₹/l';
+  $('g-tax').hidden=true;
+  calc();
+}
+const F={
+car:[['price','Car price (on-road)','₹',1200000],['down','Down payment','%',20],['years','Years you’ll keep it','years',5],['dep','Value lost per year','%',13]],
+loan:[['rate','Interest rate','% a year',9.5],['tenure','Loan tenure','years',5]],
+run:[['km','Distance per year','km',12000],['mileage','Mileage','km/l',18],['fuelPrice','Fuel price','₹/l',100],['maint','Service and tyres','₹/year',15000],['ins','Insurance','₹/year',25000]],
+tax:[['bizPct','Business use','%',100],['taxRate','Your tax rate (30% slab + 4% cess)','%',31.2],['taxDep','Tax depreciation rate','%',15]]
+};
+const FUEL={petrol:['km/l','₹/l',18,100],diesel:['km/l','₹/l',20,90],cng:['km/kg','₹/kg',25,80],ev:['km/kWh','₹/kWh',6,10]};
+for(const k in F){$('g-'+k).innerHTML=F[k].map(([id,l,u,d])=>`<div class="f"><label for="${id}">${l}</label><div class="in"><input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${d}"><span id="u-${id}">${u}</span></div><div class="help" id="h-${id}"></div></div>`).join('')}
+const v=id=>Math.max(0,parseFloat($(id).value)||0);
+const R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+$('fuelType').addEventListener('change',e=>{const f=FUEL[e.target.value];$('u-mileage').textContent=f[0];$('u-fuelPrice').textContent=f[1];$('mileage').value=f[2];$('fuelPrice').value=f[3];calc()});
+$('biz').addEventListener('change',calc);
+document.addEventListener('input',calc);
+
+const WORDS=n=>n>=1e7?+(n/1e7).toFixed(2)+' crore':n>=1e5?+(n/1e5).toFixed(2)+' lakh':n>=1e3?+(n/1e3).toFixed(1)+' thousand':'';
+function helpers(){for(const id of ['price','km','maint','ins']){const n=v(id),t=Math.round(n).toLocaleString('en-IN'),w=WORDS(n);$('h-'+id).textContent=n>0?(id==='km'?t+' km':'₹'+t+(w?' · '+w:'')):''}}
+function calc(){
+helpers();
+const P=v('price'),dn=Math.min(v('down'),100),yrs=Math.min(Math.max(Math.round(v('years'))||1,1),15),ten=Math.min(Math.max(Math.round(v('tenure'))||1,1),10),m=yrs*12,n=ten*12;
+const dep=Math.min(v('dep'),95),r=v('rate')/1200,km=v('km'),mil=v('mileage'),fp=v('fuelPrice'),maint=v('maint'),ins=v('ins');
+const biz=$('biz').checked;$('g-tax').hidden=!biz;$('taxBox').hidden=!biz;
+if(!(P>0)){$('hCap').textContent='Enter the car price to see your cost.';$('hVal').textContent='—';$('hSub').textContent='';return}
+const L=P*(1-dn/100),down=P-L;
+const emi=L<=0?0:r===0?L/n:L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+let bal=L,intY=Array(yrs).fill(0);
+for(let k=1;k<=Math.min(m,n);k++){const i=bal*r;bal-=emi-i;intY[Math.floor((k-1)/12)]+=i}
+const intTot=intY.reduce((a,b)=>a+b,0),balEnd=m>=n?0:Math.max(bal,0);
+const resale=P*Math.pow(1-dep/100,yrs),loss=P-resale;
+const fuelY=mil>0?km/mil*fp:0,runY=fuelY+maint+ins,runTot=runY*yrs;
+const total=loss+intTot+runTot;
+const bz=Math.min(v('bizPct'),100)/100,f=biz?bz*Math.min(v('taxRate'),100)/100:0,td=v('taxDep')/100;
+let w=P,depY=[];for(let y=0;y<yrs;y++){const d=w*td;depY.push(d);w-=d}
+const sDep=(P-w)*f,sInt=intTot*f,sRun=runTot*f,sale=(resale-w)*f,net=sDep+sInt+sRun-sale;
+const mo=(total-(biz?net:0))/m,moGross=total/m;
+$('hCap').textContent=biz?`True monthly cost after tax savings, over ${yrs} year${yrs>1?'s':''}`:`True monthly cost over ${yrs} year${yrs>1?'s':''}`;
+$('hVal').textContent=R(mo)+' a month';
+$('hSub').textContent=biz?`${R(moGross)} a month before tax savings`:`${R(total)} in total, about ${R(km>0?total/(km*yrs):0)} per km`;
+$('emiHint').textContent=L>0?`Monthly EMI: ${R(emi)} on a loan of ${R(L)}.`:'No loan: you’re paying the full price upfront.';
+const parts=[['Value lost',loss,'--s1'],['Loan interest',intTot,'--s2'],['Fuel',fuelY*yrs,'--s3'],['Service and insurance',(maint+ins)*yrs,'--s4']];
+$('bar').innerHTML=parts.map(p=>`<i style="width:${total>0?p[1]/total*100:0}%;background:var(${p[2]})" title="${p[0]}"></i>`).join('');
+$('leg').innerHTML=parts.map(p=>`<li><b style="background:var(${p[2]})"></b>${p[0]} ${R(p[1])}</li>`).join('');
+const row=(a,b,c)=>`<div><dt>${a}</dt><dd${c?' class="g"':''}>${b}</dd></div>`;
+$('main').innerHTML=row('Monthly EMI',L>0?R(emi):'No loan')+row('Total loan interest paid',R(intTot))+(balEnd>1?row('Loan still owed when you sell',R(balEnd)):'')+row('Resale value after '+yrs+' years',R(resale))+row('Fuel per month',R(fuelY/12))+row('Service and insurance per month',R((maint+ins)/12))+row('Total cost of ownership',R(total))+row('Cost per km',km>0?R(total/(km*yrs)):'—')+row('Cash you put down',R(down));
+if(biz){
+const emiSave=intY[0]*f/12;
+$('tax').innerHTML=row('Saving from depreciation',R(sDep),1)+row('Saving from loan interest',R(sInt),1)+row('Saving from fuel, service and insurance',R(sRun),1)+row(sale>=0?'Tax on resale above tax value':'Tax relief on resale below tax value',(sale>=0?'−':'+')+R(Math.abs(sale)))+row('Total tax saved',R(net),1)+row('EMI saving in year 1 (monthly)',R(emiSave),1)+row('EMI after tax saving (year 1)',R(Math.max(emi-emiSave,0)));
+let h='<tr><th>Year</th><th>Interest</th><th>Tax depreciation</th><th>Running costs</th><th>Tax saved</th></tr>';
+for(let y=0;y<yrs;y++)h+=`<tr><td>${y+1}</td><td>${R(intY[y])}</td><td>${R(depY[y])}</td><td>${R(runY)}</td><td>${R((intY[y]+depY[y]+runY)*f)}</td></tr>`;
+$('yr').innerHTML=h}
+}
+calc();
+</script>
+</body>
+</html>
